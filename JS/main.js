@@ -103,7 +103,7 @@ function validarDatos() {
     // Check UserName limitacion mínima
     if(u.length < 3) vLogCheck.push("❌ USER: Poseer mínimo 3 caracteres de texto o letra.");
 
-    // EXIGENCIA ESPECIFICA Y ESTRICTA GMAIL | HOTMAIL | .CL Y 3 Antes:
+    // EXIGENCIA ESPECIFICA Y ESTRICTA PROFESOR GMAIL | HOTMAIL | .CL Y 3 Antes:
     const textoAntesCorcheteArroba = m.split('@')[0];
     const tieneTerminoMallaPermitido = m.endsWith("@gmail.com") || m.endsWith("@hotmail.com") || m.endsWith(".cl");
     
