@@ -3,123 +3,172 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fraga Games | Cloud Gaming</title>
+    <title>Fraga Games | Cloud Gaming Experience</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
     <link rel="icon" type="image/png" href="./Imagenes/icono.png">
 
-    <!-- LIBRERÍAS (Internet) -->
+    <!-- Librerías Externas -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
-    
-    <!-- TU CSS (Carpeta CSS en mayúsculas como tu foto) -->
     <link rel="stylesheet" href="./CSS/main.style.css">
 </head>
 <body class="bg-dark text-white">
 
-    <!-- ANUNCIO DE VIDEO (OCULTO AL INICIO) -->
-    <div id="pantallaAd" style="display: none; position: fixed; top:0; left:0; width:100%; height:100%; background:black; z-index:9999; flex-direction:column; align-items:center; justify-content:center;">
-        <h2 class="text-info fw-bold mb-3">Publicidad para +5h de Juego</h2>
-        <video id="videoAnuncio" width="80%" style="max-width:700px; border:2px solid #8c25f4;">
+    <!-- CAPA ANUNCIO FORZADO -->
+    <div id="capaPublicidad" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:black; z-index:9999; flex-direction:column; align-items:center; justify-content:center;">
+        <h2 class="text-info fw-bold mb-3">Publicidad Cloud: +5h de Juego</h2>
+        <video id="videoAd" width="80%" style="max-width:700px; border:2px solid #8c25f4;">
             <source src="./videos/ad1.mp4" type="video/mp4">
         </video>
-        <p id="progresoVideo" class="mt-3 text-warning">Mira el video completo...</p>
-        <button id="btnCerrarVideo" class="btn btn-danger d-none" onclick="cerrarAd()">✖ QUITAR ANUNCIO</button>
+        <button id="btnSkip" class="btn btn-danger mt-4 d-none fw-bold" onclick="reclamarHoras()">CERRAR ANUNCIO Y SUMAR TIEMPO</button>
     </div>
 
-    <!-- NAVBAR -->
-    <nav class="navbar bg-black border-bottom border-primary px-4 py-2">
-        <a class="navbar-brand fw-bold fs-2 text-white">🕹️ FRAGA GAMES</a>
-        <div id="displayUser" class="text-white-50">Sesión: Invitado</div>
-    </nav>
+    <header>
+        <nav class="navbar navbar-expand-lg bg-black border-bottom border-primary px-4 py-2">
+            <div class="container-fluid">
+                <a class="navbar-brand fw-bold fs-2 text-white">🕹️ FRAGA GAMES</a>
+                <div class="ms-auto d-flex align-items-center">
+                    <div id="userTag" class="text-white-50">Sesión: Invitado</div>
+                    <button id="btnCerrarSesion" class="btn btn-sm btn-outline-danger fw-bold ms-3 d-none" onclick="cerrarSesion()">CERRAR SESIÓN</button>
+                </div>
+            </div>
+        </nav>
+    </header>
 
-    <!-- BIBLIOTECA -->
-    <div class="container mt-5">
-        <div class="text-center mb-5">
+    <main class="container mt-5 text-center">
+        <section id="biblioteca">
             <h1 class="display-4 fw-bold">CATÁLOGO EN LA NUBE</h1>
-            <p class="text-info">Haz click en tu juego favorito para ver detalles y jugar</p>
-        </div>
-
-        <div class="swiper mySwiper mb-5">
-            <div class="swiper-wrapper" id="contenedorJuegos"></div>
-            <div class="swiper-button-next text-white"></div>
-            <div class="swiper-button-prev text-white"></div>
-            <div class="swiper-pagination"></div>
-        </div>
-
-        <!-- SECCIÓN DE NEGOCIOS (BUSINESS) -->
-        <div class="row g-4 mt-5 py-5 border-top border-secondary">
-            <div class="col-md-6 text-center">
-                <h5 class="text-primary fw-bold">VALOR DE PROYECTO</h5>
-                <p class="display-5 fw-bold">$2.500.000 USD</p>
-                <p class="small text-secondary px-5">Infraestructura certificada y valor de mercado basado en escalabilidad.</p>
+            <p class="text-info mb-4">Haz clic en el juego para ver especificaciones y cargar tiempo.</p>
+            <div class="swiper mySwiper rounded-4 overflow-hidden border border-primary shadow-lg">
+                <div class="swiper-wrapper" id="contJuegos"></div>
+                <div class="swiper-button-next text-white"></div>
+                <div class="swiper-button-prev text-white"></div>
+                <div class="swiper-pagination"></div>
             </div>
-            <div class="col-md-6 text-center border-start border-secondary">
-                <h5 class="text-warning fw-bold">MARKETING & PUBLICIDAD</h5>
-                <p class="small">Lote de Anuncio Corto: <b>$5.50 CPM</b></p>
-                <p class="small">Venta de espacios banner: <b>$200/semana</b></p>
-                <p class="small">Contacto: business@fragagames.cloud</p>
+        </section>
+
+        <!-- SECCIÓN TÉCNICA -->
+        <section class="row mt-5 text-center g-4 px-4">
+            <div class="col-md-3">
+                <div class="p-4 rounded-4" style="background: var(--glass); border: 1px solid rgba(255,255,255,0.05)">
+                    <h4 class="text-info fw-bold m-0">LATENCIA</h4><p class="display-6 fw-bold m-0 text-white">4ms</p><small class="text-white-50">Santiago Center</small>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="p-4 rounded-4" style="background: var(--glass); border: 1px solid rgba(255,255,255,0.05)">
+                    <h4 class="text-info fw-bold m-0">TECNOLOGÍA</h4><p class="display-6 fw-bold m-0 text-white">RTX 4090</p><small class="text-white-50">Cluster Multi-Core</small>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="p-4 rounded-4" style="background: var(--glass); border: 1px solid rgba(255,255,255,0.05)">
+                    <h4 class="text-info fw-bold m-0">CONEXIÓN</h4><p class="display-6 fw-bold m-0 text-white">10 GBPS</p><small class="text-white-50">Fiber Backbone</small>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="p-4 rounded-4" style="background: var(--glass); border: 1px solid rgba(255,255,255,0.05)">
+                    <h4 class="text-info fw-bold m-0">FRAME-RATE</h4><p class="display-6 fw-bold m-0 text-white">120 FPS</p><small class="text-white-50">G-Sync Nativo</small>
+                </div>
+            </div>
+        </section>
+
+        <section class="row mt-5 g-4 py-5 border-top border-secondary">
+            <div class="col-md-4 border-end border-secondary">
+                <h5 class="text-primary fw-bold">VALUE</h5>
+                <p class="display-6 fw-bold">$2.5M USD</p>
+                <p class="small text-secondary">Proyección de infraestructura cloud en Chile.</p>
+            </div>
+            <div class="col-md-4 border-end border-secondary">
+                <h5 class="text-warning fw-bold">ADVERTISING</h5>
+                <p class="small">Lote CPM: $7.50 / Pack</p>
+                <p class="small">Ads Video: ads@fragacloud.cl</p>
+            </div>
+            <div class="col-md-4">
+                <h5 class="text-success fw-bold">SOPORTE TÉCNICO</h5>
+                <p class="small mb-1">📩 soporte@fragacloud.cl</p>
+                <p class="small mb-1">📞 +56 9 1234 5678</p>
+                <p class="small text-white-50">Atención 24/7 Gamer</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL DE VISUALIZACIÓN CÓDIGO CIFRADO -->
+    <div class="modal fade" id="modalVisorCifrado" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content bg-black border border-warning p-4">
+                <h4 class="fw-bold text-warning mb-2">👁️ DATOS DEL SISTEMA CIFRADOS (AES SIMULADO)</h4>
+                <p class="text-white-50 small mb-3">La base de datos resguarda la información cifrada impidiendo robo de cuentas de FRAGA GAMES.</p>
+                <textarea id="textoCifrado" class="form-control bg-dark text-info border-secondary mb-3 font-monospace" rows="5" readonly></textarea>
+                <button type="button" class="btn btn-warning fw-bold" onclick="modalCipher.hide()">CERRAR AUDITORÍA</button>
             </div>
         </div>
     </div>
 
-    <!-- MODAL 1: REGISTRO (ABRE SOLO AL INICIO) -->
-    <div class="modal fade" id="modalReg" data-bs-backdrop="static" tabindex="-1">
+    <!-- MODAL REGISTRO INICIAL (Restricciones Ajustadas) -->
+    <div class="modal fade" id="mReg" data-bs-backdrop="static" tabindex="-1">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content bg-black border border-primary p-4 shadow-lg text-center">
-                <h3 class="fw-bold mb-4 text-info">REGISTRARSE</h3>
-                <div id="errorRegistro" class="alert alert-danger d-none" style="font-size: 0.8rem;"></div>
-                <form id="fRegistro">
-                    <input type="text" id="reg-u" class="form-control bg-dark text-white border-secondary mb-3" placeholder="Usuario (Min 3 letras)" required>
-                    <input type="email" id="reg-m" class="form-control bg-dark text-white border-secondary mb-3" placeholder="Gmail (min 5 letras + @gmail.com)" required>
-                    <input type="password" id="reg-p" class="form-control bg-dark text-white border-secondary mb-3" placeholder="Password (Mayuscula + Simbolo)" required>
-                    <button type="submit" class="btn btn-primary w-100 fw-bold">CREAR CUENTA</button>
+                <h3 class="fw-bold mb-4 text-info">REGISTRO SEGURO (ENCRIPTADO)</h3>
+                <div id="regError" class="alert alert-danger d-none" style="font-size:0.8rem"></div>
+                <form id="formInscripcion">
+                    <label class="d-block text-start small mb-1 text-white-50">User (Min 3 caracteres):</label>
+                    <input type="text" id="r_u" class="form-control bg-dark text-white border-secondary mb-3">
+                    
+                    <label class="d-block text-start small mb-1 text-white-50">Mail Permitido: @gmail, @hotmail o que finalice en .cl (Min 3 antes)</label>
+                    <input type="email" id="r_m" class="form-control bg-dark text-white border-secondary mb-3">
+                    
+                    <!-- Límite HTML maxLenght a 10 exigido por usted: -->
+                    <label class="d-block text-start small mb-1 text-white-50">Password Máximo 10: 1 Mayúscula y !@#_ obligatorios.</label>
+                    <input type="password" id="r_p" class="form-control bg-dark text-white border-secondary mb-4" maxlength="10">
+                    
+                    <button type="submit" class="btn btn-primary w-100 fw-bold py-2 shadow-sm">CREAR Y ENCRIPTAR CUENTA</button>
                 </form>
             </div>
         </div>
     </div>
 
-    <!-- MODAL 2: INICIAR SESIÓN (APARECE DESPUÉS) -->
-    <div class="modal fade" id="modalLog" data-bs-backdrop="static" tabindex="-1">
+    <!-- MODAL LOGIN (INGRESO DE SISTEMA) -->
+    <div class="modal fade" id="mLog" data-bs-backdrop="static" tabindex="-1">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content bg-black border border-primary p-4 shadow-lg text-center">
-                <h3 class="fw-bold mb-4 text-info">INICIAR SESIÓN</h3>
+                <h3 class="fw-bold mb-4 text-info">INICIAR SESIÓN SEGURA</h3>
+                <div id="logErrBox" class="alert alert-danger d-none" style="font-size: 0.8rem;"></div>
                 <form id="fLogin">
-                    <input type="email" id="log-m" class="form-control bg-dark text-white border-secondary mb-3" placeholder="Correo" required>
-                    <input type="password" id="log-p" class="form-control bg-dark text-white border-secondary mb-3" placeholder="Contraseña" required>
-                    <button type="submit" class="btn btn-success w-100 fw-bold">CONECTAR</button>
+                    <input type="email" id="l_m" class="form-control bg-dark text-white border-secondary mb-3" placeholder="Correo Vinculado">
+                    <input type="password" id="l_p" class="form-control bg-dark text-white border-secondary mb-4" maxlength="10" placeholder="Clave Personal">
+                    <button type="submit" class="btn btn-success w-100 fw-bold shadow">CONECTAR A LA NUBE</button>
                 </form>
             </div>
         </div>
     </div>
 
-    <!-- MODAL 3: DETALLE JUEGO -->
-    <div class="modal fade" id="modalDetalle" tabindex="-1">
+    <!-- MODAL DETALLE -->
+    <div class="modal fade" id="mDet" tabindex="-1">
         <div class="modal-dialog modal-lg modal-dialog-centered">
-            <div class="modal-content" style="background: #110520; border: 2px solid #8c25f4;">
-                <div class="modal-body p-0">
-                    <div class="row g-0">
-                        <div class="col-md-6"><img id="dImg" src="" class="img-fluid h-100" style="object-fit:cover;"></div>
-                        <div class="col-md-6 p-4 text-start">
-                            <h2 id="dTit" class="fw-bold mb-2"></h2>
-                            <p id="dDes" class="text-white-50 small"></p>
-                            <hr class="border-secondary">
-                            <h6 class="text-info">RECARGA DE TIEMPO (2h/Día Free):</h6>
-                            <div style="background:#222; height:12px; border-radius:10px; overflow:hidden;" class="mb-1">
-                                <div id="barraProgreso" style="background:linear-gradient(to right, #8c25f4, #00d2ff); width: 16.6%; height:100%; transition:1s;"></div>
-                            </div>
-                            <div class="d-flex justify-content-between small text-white-50 mb-3">
-                                <span id="txtTiempo">2 / 12 Horas</span>
-                                <span>Límite: 12h</span>
-                            </div>
-                            <button class="btn btn-success w-100 fw-bold mb-2">EJECUTAR STREAM</button>
-                            <button id="btnVerAd" class="btn btn-outline-info w-100 fw-bold" onclick="reproducirAd()">VER ANUNCIO (+5h GRATIS)</button>
+            <div class="modal-content" style="background:#110520; border:2px solid #8c25f4">
+                <div class="modal-body p-0 row g-0">
+                    <div class="col-md-5"><img id="dImg" src="" class="img-fluid h-100" style="object-fit:cover"></div>
+                    <div class="col-md-7 p-4">
+                        <h2 id="dTit" class="fw-bold mb-3"></h2>
+                        <p id="dDes" class="text-white-50 small mb-4"></p>
+                        <h6 class="text-info fw-bold">HORAS DISPONIBLES: <span id="txtH" class="text-white"></span></h6>
+                        <div style="background:#222; height:15px; border-radius:10px; overflow:hidden" class="mb-4">
+                            <div id="barTi" style="background:linear-gradient(90deg, #8c25f4, #00f2ff); height:100%; transition:1s"></div>
                         </div>
+                        <button class="btn btn-success w-100 fw-bold p-3 mb-2" onclick="alert('Lanzando la Interfaz Cloud Virtual de FRAGA...')">JUGAR CATEGORÍA AHORA</button>
+                        <button id="adBtn" class="btn btn-outline-warning w-100 fw-bold" onclick="iniciarAd()">MIRAR ANUNCIO DE VIDEO (+5h)</button>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- SCRIPTS (Orden Importante) -->
+    <!-- BOTON AUDITOR Y CIBERSEGURIDAD DEL FOOTER -->
+    <footer class="p-4 mt-5 text-center text-white-50 small border-top border-secondary bg-black">
+        <button class="btn btn-outline-warning btn-sm mb-3 shadow" onclick="mostrarDatosCifrados()">⚠️ Auditar Hash Encriptados de Base De Datos (DEV)</button><br>
+        (c) 2026 FRAGA GAMES CLOUD. Sistema de Seguridad Avanzado V.3.2 Encriptado
+    </footer>
+
+    <!-- Bibliotecas e iniciadores -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <script src="./JS/main.js"></script>

@@ -1,44 +1,172 @@
-/* VARIABLES DEL TEMA GAMER MORADO DE FRAGA GAMES */
+/* VARIABLES DE COLOR - ESTILO FRAGA CLOUD (Ajustadas para visibilidad) */
 :root {
-    --fraga-bg-oscuro: #090310;
-    --fraga-bg-carta: #140822;
-    --fraga-nav: #2d0e51;
-    --fraga-purpura: #8c25f4;
-    --fraga-lila: #cd85ff;
+    --bg-dark: #090212;
+    --bg-card: #120524;
+    --neon-purple: #8c25f4;
+    --neon-cyan: #9052db;
+    --text-main: #e4b8f9;
+    --glass: rgba(255, 255, 255, 0.05);
 }
 
-body { background-color: var(--fraga-bg-oscuro) !important; font-family: Arial, sans-serif; }
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: 'Montserrat', sans-serif;
+    margin: 0;
+    overflow-x: hidden;
+    background-image: radial-gradient(circle at 50% 50%, #1a0833 0%, #090212 100%);
+}
 
-/* Paleta morada customizando librería Bootstrap */
-.custom-bg { background-color: var(--fraga-bg-carta) !important; color: white;}
-.border-purple { border: 1px solid var(--fraga-purpura) !important; background-color: var(--fraga-bg-oscuro); color: white;}
-.border-purple:focus { border-color: var(--fraga-lila) !important; box-shadow: 0 0 10px rgba(205, 133, 255, 0.5) !important;}
-.text-purple-light { color: var(--fraga-lila) !important;}
-
-/* Boton gamer purpura de Bootstrap personalizado */
-.btn-purple { background-color: var(--fraga-purpura) !important; border:none; transition: 0.3s; color:white; }
-.btn-purple:hover { background-color: var(--fraga-lila) !important; box-shadow: 0px 0px 15px rgba(205,133,255, 0.7); }
-
-.bg-nav-purple { background-color: var(--fraga-nav); border-bottom: 3px solid var(--fraga-purpura); }
-
-/* Ajustes a librería SWIPER (Carrusel) */
+/* --- CARRUSEL CORREGIDO Y AJUSTADO --- */
 .swiper {
-    width: 100%; height: 500px;
+    width: 100%;
+    max-width: 1000px; /* Evita que sea gigante */
+    height: 450px;     /* Altura fija para que no 'sobre' cuadrado */
+    margin: 20px auto;
     border-radius: 20px;
-    border: 2px solid var(--fraga-nav);
-    box-shadow: 0px 10px 30px rgba(140, 37, 244, 0.4);
+    border: 2px solid rgba(140, 37, 244, 0.4);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8), 0 0 20px rgba(140, 37, 244, 0.2);
+    overflow: hidden; /* Corta lo que se sale */
+}
+
+/* Quité el rotateX para que las fotos no se vean chuecas o cortadas */
+.swiper:hover {
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 30px rgba(0, 242, 255, 0.2);
 }
 
 .swiper-slide {
-    text-align: center;
-    background-color: var(--fraga-bg-carta);
-    display: flex; flex-direction: column;
-    justify-content: center; align-items: center; padding: 20px;
-}
-.swiper-slide img {
-    height: 300px; width: auto; object-fit: cover; 
-    border-radius: 10px; margin-bottom: 20px; border: 1px solid #3d1b6b;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #000; /* Fondo negro por si la foto es pequeña */
+    position: relative;
 }
 
-/* Modales Gamer efecto neon */
-.modal-content { border: 2px solid var(--fraga-purpura); box-shadow: 0 0 40px var(--fraga-nav); }
+.swiper-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* MAGIA: Hace que la foto llene el cuadro sin deformarse */
+    object-position: center; /* Centra la imagen */
+    transition: transform 0.8s ease;
+}
+
+.swiper-slide:hover img {
+    transform: scale(1.03);
+}
+
+/* Capa de texto sobre la imagen (La parte inferior de la foto) */
+.swiper-slide .info-juego-carrusel, 
+.swiper-slide div[style*="position:absolute"] {
+    background: linear-gradient(transparent, rgba(14, 2, 34, 0.98)) !important;
+    border-top: 1px solid rgba(140, 37, 244, 0.5) !important;
+    bottom: 0;
+    width: 100%;
+    padding: 30px 20px !important;
+    text-align: left;
+}
+
+/* --- NAVBAR ESTILO GLASSMORPHISM (Mismo anterior, pulido) --- */
+header nav {
+    background: rgba(0, 0, 0, 0.8) !important;
+    backdrop-filter: blur(15px);
+    border-bottom: 2px solid var(--neon-purple);
+    padding: 1rem 2rem !important;
+}
+
+.navbar-brand {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px var(--neon-purple);
+    color: white !important;
+}
+
+/* BOTONES Y PROGRESO */
+.btn-primary, .btn-purple, .btn-success {
+    font-weight: 700;
+    text-transform: uppercase;
+    border-radius: 8px !important;
+}
+
+#barTi {
+    background: linear-gradient(90deg, #8c25f4, #bff01e) !important;
+    box-shadow: 0 0 15px rgba(0, 242, 255, 0.5);
+}
+
+/* Estilo para los Títulos en el carrusel */
+.swiper-slide h4 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 1px;
+    color: var(--neon-cyan);
+    margin-bottom: 5px;
+}
+
+/* BOTONES NEÓN */
+.btn-primary, .btn-purple, .btn-success {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: none !important;
+    border-radius: 4px !important;
+    position: relative;
+    overflow: hidden;
+    transition: 0.4s !important;
+}
+
+.btn-primary { 
+    background: var(--neon-purple) !important; 
+    box-shadow: 0 0 15px rgba(140, 37, 244, 0.5);
+}
+
+.btn-primary:hover {
+    box-shadow: 0 0 30px var(--neon-purple);
+    transform: translateY(-2px);
+}
+
+/* MODALES MEJORADOS */
+.modal-content {
+    background: #0d041a !important;
+    border: 1px solid var(--neon-purple) !important;
+    border-radius: 15px !important;
+    box-shadow: 0 0 60px rgba(0,0,0,1);
+}
+
+.form-control {
+    background-color: rgba(255,255,255,0.03) !important;
+    border: 1px solid rgba(140, 37, 244, 0.3) !important;
+    border-radius: 8px !important;
+    padding: 12px !important;
+    color: white !important;
+}
+
+.form-control:focus {
+    border-color: var(--neon-cyan) !important;
+    box-shadow: 0 0 10px rgba(0, 242, 255, 0.3) !important;
+}
+
+/* SECCIÓN DE NEGOCIOS ESTILO CARDS */
+.col-md-4, .col-md-6 {
+    transition: 0.3s;
+}
+
+.col-md-4:hover, .col-md-6:hover {
+    transform: translateY(-5px);
+}
+
+.border-secondary { border-color: rgba(140, 37, 244, 0.2) !important; }
+
+.text-info { color: var(--neon-cyan) !important; font-weight: 700; text-transform: uppercase; }
+
+/* BARRA DE PROGRESO NEÓN */
+#barTi {
+    background: linear-gradient(90deg, #8c25f4, #bdf622) !important;
+    box-shadow: 0 0 15px rgba(0, 242, 255, 0.6);
+}
+
+/* SCROLLBAR PERSONALIZADO */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg-dark); }
+::-webkit-scrollbar-thumb { background: var(--neon-purple); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--neon-cyan); }
