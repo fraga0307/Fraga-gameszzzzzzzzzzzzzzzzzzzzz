@@ -143,7 +143,7 @@ function cambiarImagen() {
 document.getElementById('formInscripcion').addEventListener('submit', (e) => {
     e.preventDefault();
     if(validarDatos()) {
-        alert("🟢 BASE CREADA / Encriptamiento Efectuado Vía Hash System Exitosamente Creada -> Pasar al Módulo de Login");
+        alert("🟢 BASE CREADA -> Pasar al Módulo de Login");
         document.getElementById('formInscripcion').reset();
         cambiarImagen(); 
     }
