@@ -1,0 +1,22 @@
+Resumen del uso de Herramientas de IA
+
+Se utilizaron modelos de lenguaje avanzado (ChatGPT, Google Gemini y Google AI Studio) para la estructuración lógica de la aplicación, la generación de código modular (JavaScript Vanilla) y la resolución de conflictos en el diseño responsivo (CSS Moderno).
+2. Catálogo de Prompts realizados para el desarrollo 
+
+Estructuras de Datos y Contenido Dinámico: 
+
+"Ayudame a crear un arreglo de objetos en JavaScript que contenga título, descripción detallada (género, historia) e imágenes locales para 6 videojuegos: Genshin Impact, Honkai Star Rail, Call of Duty, Valorant, Fortnite y Spider-Man, con el fin de poblar un carrusel dinámico."
+Validaciones de Seguridad Estrictas:
+
+" Ayudame a Generar una función llamada validarDatos() que controle un formulario de registro. Requisitos: Usuario de al menos 3 caracteres; email con mínimo 5 caracteres antes del dominio @gmail.com obligatoriamente; contraseña que exija al menos una letra mayúscula y un carácter especial (ej: ! @ # $ _)."
+Lógica de Negocios y Control de Tiempo:
+
+"Necesito un sistema de recompensa en tiempo de juego. dime como aprender a definir una variable de tiempo que inicie en 2h y se incremente al ver anuncios. Al hacer clic en un juego del carrusel, debe abrirse un modal detallado que muestre la descripción del juego y una barra de progreso que cambie su ancho (width) de 0% a 100% representando las 12 horas máximas."
+Interacción Avanzada y Vídeo Forzado:
+
+"Crea una ayuda para hacer un sistema de anuncios en pantalla completa. El usuario hace clic en 'Ver anuncio', se abre un div con un elemento <video> de la carpeta local. La 'X' para cerrar debe estar oculta al inicio y solo debe aparecer mediante el evento onended de JavaScript para asegurar que el anuncio se vio completo. Al cerrar, debe sumar +5 horas al tiempo de juego del usuario."
+Diseño Visual Gamer (Estilo Pro):
+
+"Genera una ayuda para hacer CSS inspirado en marcas de hardware (NVIDIA/Razer). Utiliza una paleta Morada Neón y Cyan Neón, fuentes 'Bebas Neue' para los títulos, efectos de Glassmorphism (desenfoque) en la navegación y gradientes radiales para el fondo oscuro para evitar que la página se vea plana."
+
+"Genera una ayuda para hacer sistema de seeguirdad y que guarde las cuentas registradas"

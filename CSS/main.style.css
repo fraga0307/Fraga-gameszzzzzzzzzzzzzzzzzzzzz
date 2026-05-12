@@ -1,0 +1,44 @@
+/* VARIABLES DEL TEMA GAMER MORADO DE FRAGA GAMES */
+:root {
+    --fraga-bg-oscuro: #090310;
+    --fraga-bg-carta: #140822;
+    --fraga-nav: #2d0e51;
+    --fraga-purpura: #8c25f4;
+    --fraga-lila: #cd85ff;
+}
+
+body { background-color: var(--fraga-bg-oscuro) !important; font-family: Arial, sans-serif; }
+
+/* Paleta morada customizando librería Bootstrap */
+.custom-bg { background-color: var(--fraga-bg-carta) !important; color: white;}
+.border-purple { border: 1px solid var(--fraga-purpura) !important; background-color: var(--fraga-bg-oscuro); color: white;}
+.border-purple:focus { border-color: var(--fraga-lila) !important; box-shadow: 0 0 10px rgba(205, 133, 255, 0.5) !important;}
+.text-purple-light { color: var(--fraga-lila) !important;}
+
+/* Boton gamer purpura de Bootstrap personalizado */
+.btn-purple { background-color: var(--fraga-purpura) !important; border:none; transition: 0.3s; color:white; }
+.btn-purple:hover { background-color: var(--fraga-lila) !important; box-shadow: 0px 0px 15px rgba(205,133,255, 0.7); }
+
+.bg-nav-purple { background-color: var(--fraga-nav); border-bottom: 3px solid var(--fraga-purpura); }
+
+/* Ajustes a librería SWIPER (Carrusel) */
+.swiper {
+    width: 100%; height: 500px;
+    border-radius: 20px;
+    border: 2px solid var(--fraga-nav);
+    box-shadow: 0px 10px 30px rgba(140, 37, 244, 0.4);
+}
+
+.swiper-slide {
+    text-align: center;
+    background-color: var(--fraga-bg-carta);
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center; padding: 20px;
+}
+.swiper-slide img {
+    height: 300px; width: auto; object-fit: cover; 
+    border-radius: 10px; margin-bottom: 20px; border: 1px solid #3d1b6b;
+}
+
+/* Modales Gamer efecto neon */
+.modal-content { border: 2px solid var(--fraga-purpura); box-shadow: 0 0 40px var(--fraga-nav); }
